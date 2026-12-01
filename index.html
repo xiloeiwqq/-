@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Тюрьга</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game" id="game">
+    <div class="brick-wall"></div>
+    <div class="scene" aria-label="Игровая зона">
+      <img src="assets/scene.png" alt="Персонажи тюряги" draggable="false">
+      <div class="scene-vignette"></div>
+    </div>
+
+    <header class="topbar">
+      <button class="profile" data-panel="profile">
+        <span class="avatar"><span class="avatar-face">🧔</span></span>
+        <span class="profile-copy">
+          <strong>Аутсайдеры</strong>
+          <small><b id="levelValue">8</b> Уровень</small>
+        </span>
+      </button>
+      <div class="counters">
+        <button class="counter energy" data-panel="energy">
+          <span class="counter-icon">ϟ</span>
+          <span><b id="energyValue">85</b>/100<small>ЭНЕРГИЯ</small></span>
+        </button>
+        <button class="counter authority" data-panel="authority">
+          <span class="counter-icon">♛</span>
+          <span><b id="authorityValue">12450</b><small>АВТОРИТЕТ</small></span>
+        </button>
+        <button class="counter rubles" data-panel="shop">
+          <span class="counter-icon">₽</span>
+          <span><b id="rublesValue">15</b><small>РУБЛИ</small></span>
+        </button>
+        <button class="counter sugar" data-panel="gifts">
+          <span class="counter-icon">▱</span>
+          <span><b id="sugarValue">180</b><small>САХАР</small></span>
+        </button>
+        <button class="counter cigarettes" data-panel="shop">
+          <span class="counter-icon">▤</span>
+          <span><b id="cigarettesValue">240</b><small>СИГАРЕТЫ</small></span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="side-menu" aria-label="Главное меню">
+      <button class="menu-item" data-panel="yard"><span class="menu-icon">▯▯</span><strong>ДВОР</strong></button>
+      <button class="menu-item active" data-panel="camera"><span class="menu-icon">▥</span><strong>КАМЕРА</strong></button>
+      <button class="menu-item" data-panel="fight"><span class="menu-icon">✊</span><strong>БОЙ</strong></button>
+      <button class="menu-item" data-panel="quests"><span class="menu-icon">☷</span><strong>ЗАДАНИЯ</strong><b class="badge" id="questBadge">3</b></button>
+      <button class="menu-item" data-panel="tattoos"><span class="menu-icon">⚔</span><strong>ТАТУХИ</strong></button>
+    </nav>
+
+    <aside class="right-menu">
+      <button class="side-button crew" data-panel="crew"><span class="glyph">♟</span><strong>КОРЕША</strong></button>
+      <button class="side-button bosses" data-panel="bosses"><span class="glyph masked">◉</span><strong>БОССЫ</strong></button>
+      <button class="side-button shop" data-panel="shop"><span class="glyph shop-awn">▥</span><strong>МАГАЗ</strong></button>
+      <button class="side-button gifts" data-panel="gifts"><span class="glyph">▣</span><strong>ПОДАРКИ</strong></button>
+    </aside>
+
+    <div class="action-dock">
+      <button class="action run" id="runBtn"><span class="runner">»</span><span><strong>ПОШУРШАТЬ</strong><small>ЭНЕРГИЯ −5</small></span></button>
+      <button class="action message" id="messageBtn"><span><strong>ПРИВЕСТИ<br>НА СВЯЗЬ</strong></span></button>
+      <button class="action fight" id="fightBtn"><span class="punch">拳</span><span><strong>НАХАТЬ</strong></span></button>
+      <button class="action rights" id="rightsBtn"><strong>КАЧАТЬ<br>ПРАВА</strong></button>
+    </div>
+
+    <section class="chat-strip" id="chatStrip">
+      <button class="chat-toggle" id="chatToggle">ЧАТ ХАТЫ: <b id="chatUsers">Жека: Здорова, пацаны!</b></button>
+      <div class="chat-log" id="chatLog" aria-live="polite">
+        <p><b>Жека:</b> Здорова, пацаны!</p>
+        <p><b>Серый:</b> Есть сиги?</p>
+        <p><b>Тема:</b> Дай сахар на общак</p>
+      </div>
+    </section>
+
+    <section class="crew-strip">
+      <h2>Твои Кореша</h2>
+      <div class="crew-list" id="crewList"></div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+    <div class="modal-backdrop" id="modalBackdrop">
+      <section class="modal" role="dialog" aria-modal="true">
+        <button class="modal-close" id="modalClose">×</button>
+        <h2 id="modalTitle">Задания</h2>
+        <div id="modalContent"></div>
+      </section>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
